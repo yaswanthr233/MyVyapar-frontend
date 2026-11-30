@@ -252,14 +252,17 @@ const Inventory = () => {
                     quantity:0,
                     unit:'',
                     sellingPrice:0,
-                    gstRate:0
+                    gstRate:0,
+                    expiryDate:'',
+                    manufactureDate:'',
+                    batchNo:''
                 });
                 setProductImage(null);
             } else {
                 alert(data.message || 'Please Try Again Later');
             }
         } catch(err){
-            alert(err.message || 'An error occurred while adding the product.');
+            alert(err.message ||  'An error occurred while adding the product.');
         } finally {
             setAddProductLoading(false);
         }

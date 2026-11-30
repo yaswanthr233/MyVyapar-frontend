@@ -9,7 +9,8 @@ import Cookies from 'js-cookie'
 
 const userDetails = {
     email: '',
-    password: ''
+    password: '',
+    lastLogin: new Date(),
 }
 
 const Login = () => {
@@ -29,7 +30,7 @@ const Login = () => {
                 headers: {
                     'Content-Type':'application/json'
                 },
-                body: JSON.stringify({ email: user.email, password: user.password })
+                body: JSON.stringify({ email: user.email, password: user.password,lastLogin: new Date() })
             }
             if(!user.email || !user.password){
                 setError('Please fill in all fields');
