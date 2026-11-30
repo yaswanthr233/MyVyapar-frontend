@@ -23,7 +23,9 @@ const Signup = () => {
         password: '',
         businessName: '',
         businessType: '',
-        address: ''
+        address: '',
+        gstNumber: '',
+        licenseNumber: ''
     });
     const [error, setError] = useState('');
     const onSubmitGoToBusinessDetails = (e) => {
@@ -38,7 +40,7 @@ const Signup = () => {
 
     const onSubmitRegistration = async (e) => {
         e.preventDefault();
-        if(formData.businessName === '' || formData.businessType === ''){
+        if(formData.businessName === '' || formData.businessType === '' || formData.address === '' || formData.gstNumber === '' || formData.licenseNumber === ''){
             setError('Please fill all the required fields');
             return;
         }
@@ -83,21 +85,41 @@ const Signup = () => {
             <h1 className="signup-create-account-text">Business Details</h1>
                 <p className="signup-subtext">Let's get to know your business</p>
                 <form className="signup-form" onSubmit={onSubmitRegistration}>
-                    <label htmlFor="business-name" className="business-label">Business Name <span className="required">*</span></label>
-                    <div className="signup-business-name-container">
-                        <input type="text" id="business-name" className="business-input" placeholder="Enter your business name" value={formData.businessName} onChange={(e) => setFormData({...formData, businessName: e.target.value})} />
+                    <div className="business-details-container">
+                        <div>
+                            <label htmlFor="business-name" className="business-label">Business Name <span className="required">*</span></label>
+                            <div className="signup-business-name-container">
+                                <input type="text" id="business-name" className="business-input" placeholder="Enter your business name" value={formData.businessName} onChange={(e) => setFormData({...formData, businessName: e.target.value})} />
+                            </div>
+                        </div>
+                        <div>
+                            <label htmlFor="business-name" className="business-label">Business Type <span className="required">*</span></label>
+                            <div className="signup-business-type-container disable-border">
+                                <select id="business-type" className="business-select" value={formData.businessType} onChange={(e) => setFormData({...formData, businessType: e.target.value})}>
+                                    <option value="">Select your business type</option>
+                                    <option value="retail">Retail</option>
+                                    <option value="service">Service</option>
+                                      <option value="manufacturing">Manufacturing</option>
+                                    <option value="wholesale">Wholesale</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
-                    <label htmlFor="business-name" className="business-label">Business Type <span className="required">*</span></label>
-                    <div className="signup-business-type-container">
-                        <select id="business-type" className="business-select" value={formData.businessType} onChange={(e) => setFormData({...formData, businessType: e.target.value})}>
-                            <option value="">Select your business type</option>
-                            <option value="retail">Retail</option>
-                            <option value="service">Service</option>
-                            <option value="manufacturing">Manufacturing</option>
-                            <option value="wholesale">Wholesale</option>
-                        </select>
+                    <div className="business-details-container">
+                        <div>
+                            <label htmlFor="business-address" className="business-label">GST Number <span className="required">*</span></label>
+                            <div className="signup-business-address-container">
+                                <input type="text" id="business-address" className="business-input" placeholder="Enter your GST number" value={formData.gstNumber} onChange={(e) => setFormData({...formData, gstNumber: e.target.value})} />
+                            </div>
+                        </div>
+                        <div>
+                            <label htmlFor="business-address" className="business-label">License Number <span className="required">*</span></label>
+                            <div className="signup-business-address-container">
+                                <input type="text" id="business-address" className="business-input" placeholder="Enter your license number" value={formData.licenseNumber} onChange={(e) => setFormData({...formData, licenseNumber: e.target.value})} />
+                            </div>
+                        </div>
                     </div>
-                    <label htmlFor="business-address" className="business-label">Business Address <span className="optional">(optional)</span></label>
+                    <label htmlFor="business-address" className="business-label">Business Address <span className="required">*</span></label>
                     <div className="signup-business-address-container">
                         <input type="text" id="business-address" className="business-input" placeholder="Enter your business address" value={formData.address} onChange={(e) => setFormData({...formData, address: e.target.value})} />
                     </div>

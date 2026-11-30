@@ -22,6 +22,7 @@ const Inventory = () => {
     
     const defaultImage = "https://res.cloudinary.com/duokznlha/image/upload/v1795336423/Eco_Fertilizer_Bag_with_Sprout_and_Granules_hhqo15.png";
     const {products, changeProducts, totalProducts, lowStockProducts, inStockProducts} = useContext(ProductContext);
+    products.sort((a, b) => new Date(b.updatedAt) - new Date(a.updatedAt));
     const [error, setError] = useState(null);
     const [showEditProductPopup, setShowEditProductPopup] = useState(false);
     const [selectedProduct, setSelectedProduct] = useState(null);
@@ -48,6 +49,9 @@ const Inventory = () => {
         gstRate:0,
         unit:'',
         quantity:0,
+        batchNo:'',
+        manufactureDate:'',
+        expiryDate:'',
         taxInclusive:isGstIncluded
     })
 
@@ -440,6 +444,42 @@ const Inventory = () => {
                                         setProductForm(prev => ({
                                             ...prev,
                                             hsnCode: e.target.value
+                                        }));
+                                    }} />
+                                </div>
+                            </div>
+                            <div className="add-product-popup-form-group">
+                                <label htmlFor="manufactureDate" className="add-product-popup-form-label">Manufacture Date <span className="required">*</span></label>
+                                <div className="add-product-popup-form-input-container">
+                                    <RiBox1Line color="#000" size="20px" className="add-product-popup-form-icon" />
+                                    <input type="date" id="manufactureDate" name="manufactureDate" className="add-product-popup-form-input" onChange={(e) => {
+                                        setProductForm(prev => ({
+                                            ...prev,
+                                            manufactureDate: e.target.value
+                                        }));
+                                    }} />
+                                </div>
+                            </div>
+                            <div className="add-product-popup-form-group">
+                                <label htmlFor="expiryDate" className="add-product-popup-form-label">Expiry Date <span className="required">*</span></label>
+                                <div className="add-product-popup-form-input-container">
+                                    <RiBox1Line color="#000" size="20px" className="add-product-popup-form-icon" />
+                                    <input type="date" id="expiryDate" name="expiryDate" className="add-product-popup-form-input date-color" onChange={(e) => {
+                                        setProductForm(prev => ({
+                                            ...prev,
+                                            expiryDate: e.target.value
+                                        }));
+                                    }} />
+                                </div>
+                            </div>
+                            <div className="add-product-popup-form-group">
+                                <label htmlFor="batchNo" className="add-product-popup-form-label">Batch No <span className="required">*</span></label>
+                                <div className="add-product-popup-form-input-container">
+                                    <RiBox1Line color="#000" size="20px" className="add-product-popup-form-icon" />
+                                    <input type="text" id="batchNo" name="batchNo" placeholder="Enter product batch number" className="add-product-popup-form-input" onChange={(e) => {
+                                        setProductForm(prev => ({
+                                            ...prev,
+                                            batchNo: e.target.value
                                         }));
                                     }} />
                                 </div>
